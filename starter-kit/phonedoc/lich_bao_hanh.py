@@ -26,6 +26,11 @@ class ArrayStack:
     def size(self):
         return len(self._items)
 
+    def clear(self):
+        self._items.clear()
+
+
+
 
 class LichBaoHanh:
     def __init__(self):
@@ -44,18 +49,52 @@ class LichBaoHanh:
         """Huỷ lần xuất hiện đầu tiên của ma_bao_hanh, ghi ("huy", ma_bao_hanh, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
+        if self.ds_bao_hanh is None:
+            return False
+        vi_tri =  self.ds_bao_hanh.index(ma_bao_hanh)
+        self.ds_bao_hanh.pop(ma_bao_hanh)
+        self._lich_su.push("huy", ma_bao_hanh, vi_tri)
+        self._lam_lai.clear()
+        return True
         # HOAN_THIEN
-        pass
+        
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã bảo hành.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
+        if self._lich_su.is_empty():
+            return None
+        thao_tac = self._lich_su.pop()
+        if thao_tac[0] == "dat":
+            _, ma_bao_hanh = thao_tac
+            if ma_bao_hanh not in self.ds_bao_hanh:
+                self.ds_bao_hanh.remove(ma_bao_hanh)
+        else:
+            _, ma_bao_hanh, vi_tri = thao_tac
+            vi_tri_them = min(vi_tri, len(self.ds_bao_hanh))
+            self.ds_bao_hanh.insert(vi_tri_them, ma_bao_hanh)
+        self._lam_lai.push(thao_tac)
+        return ma_bao_hanh    
         # HOAN_THIEN
-        pass
+        
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_bao_hanh (không gọi dat_bao_hanh, huy_bao_hanh),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã bảo hành. _lam_lai rỗng thì trả None."""
+        if self._lich_su.is_empty():
+            return None
+        thao_tac = self._lich_su.pop()
+        if thao_tac[0] == "dat":
+            _, ma_bao_hanh = thao_tac
+            if ma_bao_hanh not in self.ds_bao_hanh:
+                self.ds_bao_hanh.append(ma_bao_hanh)
+
+        else:
+            _, ma_bao_hanh = thao_tac
+            if ma_bao_hanh not in self.ds_bao_hanh:
+                self.ds_bao_hanh.remove(ma_bao_hanh)
+        self._lich_su.push(thao_tac)
+        return ma_bao_hanh   
         # HOAN_THIEN
-        pass
+        
