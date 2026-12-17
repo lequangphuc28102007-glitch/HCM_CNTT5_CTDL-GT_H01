@@ -71,6 +71,18 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        
-        # PHA_2
-        pass
+        prev = None
+        cur = self.head
+        while cur is not None:
+            if cur.value == value:
+                if prev is None:
+                    self.head = cur.next
+                else:
+                    prev.next = cur.next
+                if cur.next is None:
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = cur
+            cur = cur.next
+        return False
